@@ -1023,6 +1023,51 @@
       "source": "/v1alpha1/:path*",
       "destination": "/legacy/switchboard/:path*",
       "permanent": true
+    },
+    {
+      "source": "/latest/guides/getting-started/connect/connecting",
+      "destination": "/latest/guides/getting-started/connect",
+      "permanent": true
+    },
+    {
+      "source": "/latest/run-sdk/context/credentials",
+      "destination": "/latest/run-sdk/latest/context",
+      "permanent": true
+    },
+    {
+      "source": "/how-it-works/build",
+      "destination": "/latest/how-it-works/build",
+      "permanent": true
+    },
+    {
+      "source": "/how-it-works/connect",
+      "destination": "/latest/how-it-works/connect",
+      "permanent": true
+    },
+    {
+      "source": "/concepts/connections",
+      "destination": "/latest/concepts/connections",
+      "permanent": true
+    },
+    {
+      "source": "/concepts/connectors",
+      "destination": "/latest/concepts/connectors",
+      "permanent": true
+    },
+    {
+      "source": "/concepts/run-sdk",
+      "destination": "/latest/concepts/run-sdk",
+      "permanent": true
+    },
+    {
+      "source": "/concepts/deployment",
+      "destination": "/latest/concepts/deployment",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/latest/home",
+      "permanent": true
     }
   ]
 }
