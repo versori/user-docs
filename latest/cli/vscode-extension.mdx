@@ -6,7 +6,7 @@ description: "Manage your Versori projects from inside VS Code or Cursor: live l
 The Versori extension brings the [Versori platform](https://ai.versori.com) into your editor. Instead of switching between your code, a terminal and the browser, you manage your projects in a point-and-click interface beside the files you are working on.
 
 - **Live logs.** Watch a project's logs stream in as they happen, search and filter them, and group repeated messages.
-- **Resource management.** Adjust CPU, memory, storage, replicas, autoscaling and static IP with sliders, then apply the change to a live environment.
+- **Resource management.** Adjust CPU, memory, storage, replicas, autoscaling and static IP, then apply the change to a live environment.
 - **Deploy, save and sync.** Preview exactly what will change with a dry run before anything goes live.
 - **Issues, KV and connections.** Browse and update project issues, KV entries, connectors, connections, activations and variables.
 - **Always know where you are.** The status bar shows which project and context the open file belongs to, and warns you when they are not what you expect.
@@ -65,7 +65,7 @@ Click the status bar item, or the **Versori** icon in the Activity Bar, to open 
 The menu is grouped into **Project management**, **KV**, **Connectors and connections**, **Users and variables**, and **Observe**. Project actions only appear when the open file is inside a synced project. **Sync...** and organisation-wide actions are always available.
 
 <Frame caption="The Versori menu, opened from the status bar.">
-  <img src="/images/cli/vscode-extension/menu.png" alt="The Versori menu listing Deploy, Save version, Sync, Resources, KV, Connectors, Activations, Variables, Logs and Issues" />
+  <img src="/images/cli/vscode-extension/menu.png" alt="The Versori menu listing Deploy, Save version, Sync, Compare version, Versions, Resources, KV, Connectors, Connections, Activations, Variables, Logs and Issues" />
 </Frame>
 
 ### Actions that change things
@@ -79,11 +79,29 @@ These actions start with **Dry run** selected, so the first run only shows what 
 | **Sync...** | Choose a project and a local folder. A confirmation screen warns that a live sync can overwrite local changes and delete local files that are not in the remote project. This confirmation cannot be turned off. |
 | **Resources...** | Adjust CPU, memory, storage, replicas, autoscaling and static IP for an environment. **Apply** always asks for confirmation before changing the live deployment. |
 
+<Frame caption="Deploy starts with Dry run on. Nothing is deployed until you turn it off and confirm.">
+  <img src="/images/cli/vscode-extension/deploy-dry-run.png" alt="The Deploy project screen with version name, description, environment, a ticked Dry run option and a Run dry run action" />
+</Frame>
+
+<Frame caption="The dry-run preview lists the files that would upload.">
+  <img src="/images/cli/vscode-extension/deploy-preview.png" alt="The dry-run preview listing three files that would upload and a note that no changes were made" />
+</Frame>
+
+<Frame caption="The Resources screen for the production environment.">
+  <img src="/images/cli/vscode-extension/resources.png" alt="The Environment Config panel with CPU, memory and storage fields, replicas, autoscaling maximum and a static IP toggle" />
+</Frame>
+
 <Note>
   The **Resources** screen always keeps autoscaling as it is. If you edit the same environment with `versori projects edit` in the terminal and leave out `--max-replicas`, the CLI turns autoscaling off.
 </Note>
 
-You can also run **Deploy**, **Sync** and **Save version** by right-clicking a folder in the Explorer. They then target the folder you clicked instead of the open file.
+**Compare version...** shows a diff between your local folder and a saved version. It changes nothing.
+
+You can also run **Deploy**, **Sync**, **Save version** and **Compare version** by right-clicking a folder in the Explorer. They then target the folder you clicked instead of the open file.
+
+<Frame caption="Versori actions in the Explorer right-click menu.">
+  <img src="/images/cli/vscode-extension/context-menu.png" alt="The Explorer right-click menu for a folder, ending with Versori: Compare Version, Deploy Project, Save Version and Sync" />
+</Frame>
 
 ### Panels
 
@@ -92,7 +110,7 @@ These actions open a panel next to your code:
 | Action | Scope | What it shows |
 |---|---|---|
 | **Logs** | Project | Project logs, newest first. See [Logs](#logs). |
-| **Issues** | Project | Project issues and email notification channels. |
+| **Issues** | Project | Project issues and email notification channels. See [Issues](#issues). |
 | **Connectors** | Project | Connectors used by the project (`versori projects systems list`). |
 | **Static connections** | Project | Connections bound to an environment. |
 | **KV entries** | Project | KV entries. See [KV entries](#kv-entries). |
@@ -106,7 +124,11 @@ The menu also always has **Switch context...** and **Show output log**. The outp
 
 ### Logs
 
-The log viewer shows each entry as `timestamp · severity · message`. Click an entry to see its fields.
+The log viewer shows each entry as `timestamp · severity · message`. Expand an entry to see its fields.
+
+<Frame caption="Live logs for the production environment, with one entry expanded.">
+  <img src="/images/cli/vscode-extension/logs.png" alt="The Logs panel with environment, time range and search controls, severity filters, Live logs ticked, and a list of log entries with one expanded to show its fields" />
+</Frame>
 
 - **Search** filters on the server, so it changes which logs are fetched.
 - **Include** and **Exclude** filter the logs already on the page. They accept plain text, or field matches such as `message="exact title"`, `message^="title prefix"` and `fields.executionId="01ABC"`.
@@ -118,9 +140,23 @@ The log viewer shows each entry as `timestamp · severity · message`. Click an 
 
 The KV panel lists entries for a scope you choose: organisation, workspace, project, end user or execution. Expand an entry to see its value, expiry and version.
 
+<Frame caption="KV entries for a project, with one entry expanded.">
+  <img src="/images/cli/vscode-extension/kv.png" alt="The KV panel with scope and key prefix controls and a list of keys, one expanded to show its JSON value, expiry, created time and Edit, Add key/value and Delete buttons" />
+</Frame>
+
 - Values are hidden until you expand an entry, because KV values can contain secrets.
 - The search box only filters the entries on the current page. To narrow the list, use the key prefix filter.
 - **Set entry**, **Edit**, **Delete** and **Wipe prefix** all ask for confirmation first. **Wipe prefix** shows how many entries it will delete before it runs.
+
+### Issues
+
+The Issues panel lists a project's issues with their severity, status and how often each was seen. Filter by environment, status and severity, and expand an issue for its details. You can close an issue or change its status and severity from the panel.
+
+<Frame caption="Issues for the production environment, with email notifications below.">
+  <img src="/images/cli/vscode-extension/issues.png" alt="The Issues panel listing three issues with severity and status chips, and an Email notifications section with Link a channel and Create email channel buttons" />
+</Frame>
+
+The same panel manages **email notifications**: create an email channel, then link it to this project and environment so new issues are emailed.
 
 ## Keyboard shortcuts
 
