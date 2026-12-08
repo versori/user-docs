@@ -46,6 +46,14 @@ The status bar shows the context and project for the file that is open in the ed
 | `acme` | The file is outside any project. The bar shows your active context. |
 | `Versori: CLI not found` | The extension cannot find the CLI. See [Settings](#settings). |
 
+<Frame caption="The status bar for a file in a synced project: context acme, project shopify-sync.">
+  <img src="/images/cli/vscode-extension/status-bar.png" alt="The VS Code status bar showing Versori: acme · shopify-sync" />
+</Frame>
+
+<Frame caption="The amber state. This project's .versori file pins the northwind context, while your active context is acme.">
+  <img src="/images/cli/vscode-extension/status-bar-override.png" alt="The VS Code status bar showing an amber warning item, Versori: northwind · legacy-erp" />
+</Frame>
+
 <Warning>
   The amber state matters most. A `.versori` file can make commands run under a different context from the one you selected, and the CLI only mentions this once. Check the status bar before you deploy.
 </Warning>
@@ -55,6 +63,10 @@ Click the status bar item, or the **Versori** icon in the Activity Bar, to open 
 ## The menu
 
 The menu is grouped into **Project management**, **KV**, **Connectors and connections**, **Users and variables**, and **Observe**. Project actions only appear when the open file is inside a synced project. **Sync...** and organisation-wide actions are always available.
+
+<Frame caption="The Versori menu, opened from the status bar.">
+  <img src="/images/cli/vscode-extension/menu.png" alt="The Versori menu listing Deploy, Save version, Sync, Resources, KV, Connectors, Activations, Variables, Logs and Issues" />
+</Frame>
 
 ### Actions that change things
 
