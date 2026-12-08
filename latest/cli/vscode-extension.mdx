@@ -1,11 +1,17 @@
 ---
 title: "VS Code and Cursor Extension"
-description: "Run Versori CLI commands from VS Code or Cursor, with the active project and context always visible."
+description: "Manage your Versori projects from inside VS Code or Cursor: live logs, resource management, deploys and more, without leaving your editor."
 ---
 
-The Versori extension for VS Code and Cursor puts the Versori CLI inside your editor. It shows which project and context a command will use for the file you are looking at, and gives you a menu of CLI actions with dry runs and confirmations built in.
+The Versori extension brings the [Versori platform](https://ai.versori.com) into your editor. Instead of switching between your code, a terminal and the browser, you manage your projects in a point-and-click interface beside the files you are working on.
 
-The extension runs the `versori` CLI for you, so anything it does you can also do from the terminal. Every result panel shows the exact CLI command it ran.
+- **Live logs.** Watch a project's logs stream in as they happen, search and filter them, and group repeated messages.
+- **Resource management.** Adjust CPU, memory, storage, replicas, autoscaling and static IP with sliders, then apply the change to a live environment.
+- **Deploy, save and sync.** Preview exactly what will change with a dry run before anything goes live.
+- **Issues, KV and connections.** Browse and update project issues, KV entries, connectors, connections, activations and variables.
+- **Always know where you are.** The status bar shows which project and context the open file belongs to, and warns you when they are not what you expect.
+
+Under the hood the extension runs the `versori` CLI, so anything it does you can also do from the terminal. Each panel shows the exact CLI command it ran.
 
 ## Requirements
 
