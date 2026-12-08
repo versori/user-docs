@@ -247,7 +247,8 @@
                 "pages": [
                   "latest/cli/configuration",
                   "latest/cli/workflow",
-                  "latest/cli/connections"
+                  "latest/cli/connections",
+                  "latest/cli/vscode-extension"
                 ]
               }
             ]
